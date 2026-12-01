@@ -1,16 +1,25 @@
 /*
-ASRPlus is a ConnexCS feature for reducing unecessary attempts and providing faster fails on calls. It is most suitable for agressive call-center traffic profiles.
+	ASRPlus is a ConnexCS feature for reducing unnecessary attempts and providing faster fails on calls.
+	It is most suitable for aggressive call-center traffic profiles.
+
+	Migration note: the legacy global `api.lookup.asrplus()` is not available in the new runtime.
+	The lookup is made through cxRest instead.
+	TODO: confirm the ASRPlus lookup endpoint before publishing (ASRPLUS_PATH below).
 */
 
+import cxRest from 'cxRest';
 
-function main(vars){
-	if (!vars.routing) vars.routing = {};
-	return api.lookup.asrplus(vars.routing.dest_number).then(function(asrplusData){
-		if (asrplusData.status && asrplusData.status =='Invalid'){
-			return Promise.reject([604, "Number not Found (ASRPlus)"]);
-		} else {
-		  	vars.routing.asrPlus = asrplusData;
-			return Promise.resolve(vars.routing);
-		}
-	});
+const ASRPLUS_PATH = 'asrplus'; // TODO: confirm endpoint
+
+export async function main(data) {
+	if (!data.routing) data.routing = {};
+	const api = cxRest.auth('api@yourdomain.com');
+	const asrplusData = await api.get(`${ASRPLUS_PATH}/${encodeURIComponent(data.routing.dest_number)}`);
+
+	if (asrplusData.status && asrplusData.status == 'Invalid') {
+		throw new Error('604 Number not Found (ASRPlus)');
+	}
+
+	data.routing.asrPlus = asrplusData;
+	return data;
 }

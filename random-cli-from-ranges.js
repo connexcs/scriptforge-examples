@@ -2,7 +2,7 @@
  * Choose a random CLI from a range of number ranges passed in as a variable.
  */
 
-function main (vars) {
+export function main(vars) {
 	const [start, end] = vars.cli.range[Math.floor(Math.random() * vars.cli.range.length)];
 
 	vars.routing.cli = start + Math.floor(Math.random() * (1 + end - start));

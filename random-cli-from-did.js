@@ -3,18 +3,20 @@
  * It is being left here purely for reference purposes
  */
 
-const rest = require('cxRest');
-const api = rest.auth("api@api.com"); 
+import cxRest from 'cxRest';
 
-async function main() {
-	var rows = (await api.get('did', {customer_id: vars.routing.account_id})).map(row => row.did);
-	vars.routing.cli = rows[Math.floor(Math.random() * rows.length)];
-	if (vars.routing.egress_routing) {
-		vars.routing.egress_routing.forEach(er => {
-			Object.keys(er.gw).forEach(id => {
-				er.gw[id].cli = vars.routing.cli;
-			});
+export async function main(data) {
+	const api = cxRest.auth('api@yourdomain.com');
+	const rows = (await api.get('did', { customer_id: data.routing.account_id })).map(row => row.did);
+	data.routing.cli = rows[Math.floor(Math.random() * rows.length)];
+	if (data.routing.egress_routing) {
+		data.routing.egress_routing.forEach(er => {
+			if (er.gw) {
+				Object.keys(er.gw).forEach(id => {
+					er.gw[id].cli = data.routing.cli;
+				});
+			}
 		});
 	}
-	return vars;
-} 
+	return data;
+}

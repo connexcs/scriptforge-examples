@@ -1,11 +1,13 @@
 /*
- Script: Customer Credit Balance Announcer USing SIP users
+ Script: Customer Credit Balance Announcer Using SIP users
  Description: Announces a customer's credit balance in words using currency and subunit names.
  Usage: Class 5 programmable voice application with TTS support.
 */
 
-const cxRest = require('cxRest');
-const rest = cxRest.auth('api@test.com'); //Replace the api user.
+import cxC5Server from 'cxC5Server';
+import cxRest from 'cxRest';
+
+const rest = cxRest.auth('api@yourdomain.com'); // Replace with your API user.
 
 // Currency and subunit names
 const currencyMap = {
@@ -34,9 +36,10 @@ function numberToWords(n) {
 	return numberToWords(Math.floor(n / 1000000000)) + ' billion' + (n % 1000000000 ? ', ' + numberToWords(n % 1000000000) : '');
 }
 
-async function main(data, ctx) {
+export async function main(data) {
+	const ctx = new cxC5Server(process.env.CORRELATION_ID);
 	try {
-		const customerId = ctx.get('sip_h_X-Customer-ID');
+		const customerId = await ctx.get('sip_h_X-Customer-ID');
 		if (!customerId) {
 			console.error('Customer ID header missing');
 			return await ctx.tts('Customer ID not found.');
