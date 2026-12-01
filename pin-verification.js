@@ -3,7 +3,8 @@
 	Description: PIN verification using IVR audio file
 	Usage: Class 5 Programmable voice application
 
-	PINs are stored in cxKV under the key "pin_<cli>". Failed attempts are counted per CLI per day.
+	PINs are stored in cxKV under the key "pin_<cli>". A CLI with no stored PIN is always rejected.
+	Failed attempts are counted per CLI per day.
 */
 
 import cxC5Server from 'cxC5Server';
@@ -54,9 +55,7 @@ export async function main(data) {
 
 async function validatePIN(cli, pin) {
 	const storedPin = await kv.get(`pin_${cli}`);
-	if (!storedPin) {
-		return pin === '1234'; // Default fallback, remove in production
-	}
+	if (!storedPin) return false; // No PIN configured for this CLI: never fall back to a default
 	return pin === String(storedPin);
 }
 

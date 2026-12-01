@@ -6,10 +6,10 @@
 
 	Replace 'api@yourdomain.com' with your API user.
 
-	TODO: the legacy cxHelper.generatePbxSecurityKey() is not yet available in the new runtime,
-	so the X-CX-Sec header cannot be regenerated for the new customer. Until a host-side helper
-	is added (tracked in connexcs/scriptforge#13), calls rewritten by this script will not pass
-	the Class 5 security check.
+	NOT YET FUNCTIONAL: the legacy cxHelper.generatePbxSecurityKey() is not yet available in the
+	new runtime, so the X-CX-Sec header cannot be regenerated for the new customer. Until a
+	host-side helper is added (tracked in connexcs/scriptforge#13), this script rejects the call
+	rather than sending a request that would fail the Class 5 security check.
 */
 
 import cxRest from 'cxRest';
@@ -20,6 +20,9 @@ export async function main(data) {
 	if (!clis.length) throw new Error('401 CLI Not Authorized');
 
 	const companyId = clis[0].company_id;
+
+	// Remove this line once generatePbxSecurityKey is available (connexcs/scriptforge#13).
+	throw new Error('501 Account jump requires a PBX security key helper (connexcs/scriptforge#13)');
 
 	data.routing.egress_routing.forEach(row => {
 		const kvCustomerId = row.headers.find(hdr => hdr.key === 'X-Customer-ID');
