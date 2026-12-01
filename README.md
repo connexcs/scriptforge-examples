@@ -26,7 +26,6 @@ All examples use the current ScriptForge runtime: ES modules (`import` / `export
 | `account-jump.js` | Class 5 Account Jump (Pinless Calling Support). Not yet functional on the new runtime, see [scriptforge#13](https://github.com/connexcs/scriptforge/issues/13) | [📄 View](https://github.com/connexcs/scriptforge-examples/blob/master/account-jump.js) |
 | `api.js` | Uses cxRest to authenticate and fetch customer data from the ConnexCS API. | [📄 View](https://github.com/connexcs/scriptforge-examples/blob/master/api.js) |
 | `add-header.js` | Add Custom SIP Headers to Outbound Call | [📄 View](https://github.com/connexcs/scriptforge-examples/blob/master/add-header.js) |
-| `asrplus-faster-call-fail.js` | ASRPlus Pre-Check for Faster Call Failure | [📄 View](https://github.com/connexcs/scriptforge-examples/blob/master/asrplus-faster-call-fail.js) |
 | `better-date-time-restriction.js` | Enforce calling schedules based on the day of the week and time | [📄 View](https://github.com/connexcs/scriptforge-examples/blob/master/better-date-time-restriction.js) |
 | `email.js` |  Send an email | [📄 View](https://github.com/connexcs/scriptforge-examples/blob/master/email.js) |
 | `random-cli-from-did.js` | Random CLI from DID | [📄 View](https://github.com/connexcs/scriptforge-examples/blob/master/random-cli-from-did.js) |
